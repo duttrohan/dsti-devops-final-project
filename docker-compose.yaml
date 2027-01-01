@@ -1,0 +1,17 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: userapi-redis-compose
+    ports:
+      - "6379:6379"
+
+  userapi:
+    build: ./userapi
+    container_name: userapi-app-compose
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - redis
